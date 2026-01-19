@@ -1,129 +1,185 @@
-# Story2Scene AI Video Generator
+# Story2Scene – AI Story to Video Generator 🎬🤖
 
-This project is an AI Video Generator that transforms creative text prompts into captivating videos by generating stories, images, and audio, then synchronizing them into a final video.
+Story2Scene is an **AI-powered video generation system** that converts a simple text prompt into a complete narrated video.  
+It automatically generates a **story**, **scene-wise images**, **audio narration**, and **synchronizes everything into a final video**.
+
+---
+
+## 🚀 Project Overview
+
+Story2Scene follows an end-to-end AI media generation pipeline:
+
+1. **Story Generation** – Uses OpenAI GPT models to generate a structured, scene-based story.
+2. **Image Generation** – Creates AI-generated images for each scene (DALL·E).
+3. **Audio Generation** – Converts scene text into natural-sounding narration using TTS.
+4. **Video Synchronization** – Combines images and audio into a final video using MoviePy.
+5. **Web Interface** – Flask-based UI to generate, preview, and download videos.
+
+---
 
 ## ✨ Features
 
-* **AI-Powered Story Generation:** Converts user prompts into structured stories using OpenAI's GPT models.
-* **Dynamic Image Creation:** Generates corresponding visual scenes using DALL-E, with an optional feature to use a base image for character consistency.
-* **Narrated Audio:** Creates natural-sounding narration for each scene using Text-to-Speech (TTS).
-* **Seamless Video Synchronization:** Combines generated images and audio into a complete video using MoviePy.
-* **Web-Based User Interface:** Provides an intuitive web application for easy interaction.
-* **Video Playback & Download:** Allows users to preview and download the generated videos directly from the browser.
+- AI-powered story creation from text prompts  
+- Scene-wise image generation  
+- AI-based audio narration (TTS)  
+- Automatic video creation  
+- Flask web interface  
+- Video preview and download  
 
-##  Getting Started
+---
 
-Follow these steps to set up and run the Story2Scene AI Video Generator on your local machine.
+## 🛠️ Tech Stack
 
-### Prerequisites
+- **Backend:** Python, Flask  
+- **AI Services:** OpenAI (GPT, DALL·E, TTS)  
+- **Video Processing:** MoviePy, FFmpeg  
+- **Frontend:** HTML, CSS  
+- **Utilities:** Pillow, Requests, python-dotenv  
 
-Before you begin, ensure you have the following installed:
+---
 
-* **Python 3.9+** (or a compatible version)
-* **pip** (Python package installer)
-* **FFmpeg**: This is crucial for MoviePy to handle video processing.
-    * **Windows:** Download the FFmpeg executable from [ffmpeg.org](https://ffmpeg.org/download.html) and add it to your system's PATH environment variable.
-    * **macOS:** `brew install ffmpeg` (if using Homebrew)
-    * **Linux:** `sudo apt-get install ffmpeg` (for Debian/Ubuntu)
+## 📋 Prerequisites
 
-### Installation
+Ensure the following are installed:
 
-1.  **Clone the repository:**
-    ```bash
-    git clone [https://github.com/Chandu1234545/Story2Scene.git](https://github.com/Chandu1234545/Story2Scene.git)
-    cd Story2Scene
-    ```
-    *(**IMPORTANT:** Replace `your-username` with your actual GitHub username)*
+- Python **3.9+**
+- pip
+- FFmpeg
 
-2.  **Create a virtual environment (recommended):**
-    ```bash
-    python -m venv storyenv
-    # On Windows:
-    .\storyenv\Scripts\activate
-    # On macOS/Linux:
-    source storyenv/bin/activate
-    ```
+### FFmpeg Installation
 
-3.  **Install dependencies:**
-    First, ensure you have a `requirements.txt` file in your project root. If not, you can generate one from your installed packages:
-    ```bash
-    pip freeze > requirements.txt
-    ```
-    Then, install:
-    ```bash
-    pip install -r requirements.txt
-    ```
-    *(Ensure `moviepy`, `openai`, `python-dotenv`, `flask`, `Pillow`, `requests` are listed in your `requirements.txt`)*
+**Windows**
+- Download from https://ffmpeg.org/download.html
+- Add FFmpeg to system PATH
 
-4.  **Set up OpenAI API Key:**
-    You will need an OpenAI API key to use the AI generation services (story, image, and audio).
-    * Create a file named `.env` in the root directory of your project (the same level as `app.py`).
-    * Add your OpenAI API key to this file:
-        ```
-        OPENAI_API_KEY="your_openai_api_key_here"
-        ```
-    **Important:** OpenAI API keys operate on a usage-based pricing model. If you encounter "quota exceeded" errors (Error code: 429), it means your API key has run out of credits or hit a spending limit. You will need to check your OpenAI billing details at [https://platform.openai.com/](https://platform.openai.com/) and add more funds if necessary.
+**macOS**
+```bash
+brew install ffmpeg
 
-## 💡 Usage
 
-1.  **Start the Flask server:**
-    Ensure your virtual environment is activated, then run:
-    ```bash
-    python app.py
-    ```
-    The server will typically start on `http://127.0.0.1:5000/`. A browser window should automatically open.
+Linux (Ubuntu/Debian)
 
-2.  **Access the web application:**
-    Open your web browser and navigate to `http://127.0.0.1:5000/`.
+sudo apt-get install ffmpeg
 
-3.  **Generate your video:**
-    * Enter your desired **Story Prompt**.
-    * Choose the **Number of Scenes** (1-10).
-    * Select a **Story Style**.
-    * *(Optional)* Upload a **Base Image** if you want the AI image generation to reference an existing character or style for consistency.
-    * Click the "Generate Video" button.
+⚙️ Installation & Setup
+1️⃣ Clone Repository
+git clone https://github.com/mahanandhi-abhiram-22/ai-story2scene-generator.git
+cd ai-story2scene-generator
 
-4.  **View and Download:**
-    Once the generation is complete, the video will appear on the page for playback. You can also click "Download Video" to save it to your local machine.
+2️⃣ Create Virtual Environment
+python -m venv venv
 
-## 📁 Project Structure
+
+Activate it:
+
+Windows
+
+venv\Scripts\activate
+
+
+macOS / Linux
+
+source venv/bin/activate
+
+3️⃣ Install Dependencies
+pip install -r requirements.txt
+
+🔐 API Key Configuration
+
+This project requires an OpenAI API key.
+
+Create a .env file in the project root
+
+Add:
+
+OPENAI_API_KEY=your_openai_api_key_here
+
+⚠️ Important Notes
+
+OpenAI uses usage-based billing
+
+Error 429: quota exceeded means no remaining credits
+
+Check billing: https://platform.openai.com/account/billing
+
+Never commit .env to GitHub
+
+▶️ Running the Project
+python app.py
+
+
+Application runs at:
+
+http://127.0.0.1:5000/
+
+🧪 How to Use
+
+Open the web application
+
+Enter a story prompt
+
+Choose number of scenes and story style
+
+(Optional) Upload base image
+
+Click Generate Video
+
+Preview and download the final video
+
+📁 Project Structure
 Story2Scene/
-├── app.py                      # Main Flask application, routes, and orchestration of AI services
-├── story_generation.py         # Handles AI story generation (GPT models)
-├── image_generation.py         # Manages DALL-E image generation and variations
-├── audio_generation.py         # Handles Text-to-Speech (TTS) audio generation
-├── video_synchronization.py    # Combines images and audio into a final video using MoviePy
-├── index.html                  # Frontend HTML for the user interface
+│
+├── app.py                     # Flask app & orchestration
+├── story_generation.py        # GPT-based story generation
+├── image_generation.py        # AI image creation
+├── audio_generation.py        # Text-to-Speech logic
+├── video_synchronization.py   # Video assembly using MoviePy
+├── requirements.txt           # Python dependencies
+├── .env                       # Environment variables (ignored)
+│
+├── templates/
+│   └── index.html             # Frontend UI
+│
 ├── static/
-│   └── styles.css              # CSS for styling the frontend
-├── generated_videos/           # Directory to store all generated assets (videos, images, audio)
-│   └── temp_uploads/           # Temporary storage for uploaded base images
-│   └── [YOUR_STORY_TITLE_TIMESTAMP]/ # Subdirectory for each video project's assets
+│   └── styles.css             # Styling
+│
+├── generated_videos/
+│   └── project_timestamp/
 │       ├── scene_1.jpg
 │       ├── scene_1.mp3
 │       └── final_video.mp4
-├── .env                        # Environment variables (e.g., OPENAI_API_KEY - DO NOT COMMIT!)
-├── requirements.txt            # Python dependencies
-└── README.md                   # This file!
+│
+└── README.md
 
+⚠️ Troubleshooting
+OpenAI Quota Error (429)
 
-## ⚠️ Troubleshooting
+Add billing or reduce usage
 
-* **`Error code: 429 - You exceeded your current quota`**: This is a billing error from OpenAI. Your API key has insufficient funds or has reached a spending limit. Please check your OpenAI billing dashboard at [https://platform.openai.com/](https://platform.openai.com/) to resolve this.
-* **Missing Video/Audio/Images in Output**:
-    * Check your Flask server's console for any `ERROR` or `WARNING` messages from `audio_generation.py`, `image_generation.py`, or `video_synchronization.py`.
-    * Verify that `*.mp3` and `*.jpg` files are actually being created inside the `generated_videos/[YOUR_STORY_TITLE_TIMESTAMP]` subdirectories after a generation attempt.
-    * Ensure FFmpeg is correctly installed and accessible in your system's PATH.
-* **Frontend Issues (e.g., UI not loading correctly)**:
-    * Perform a hard refresh in your browser (`Ctrl+F5` or `Cmd+Shift+R`).
-    * Check the browser's developer console (F12) for any JavaScript errors.
+Video Not Generated
 
-## 🤝 Contributing
+Verify FFmpeg installation
 
-Contributions are welcome! If you have suggestions for improvements or find any issues, please open an issue or submit a pull request.
+Check MoviePy errors in terminal
 
-## 📄 License
+Missing Images or Audio
 
-This project is open-source and available under the [MIT License](LICENSE).
+Validate API key
 
----
+Check generated_videos/ directory
+
+🔮 Future Enhancements
+
+Background music support
+
+Subtitle generation
+
+Multi-language narration
+
+Cloud deployment (AWS/GCP)
+
+User authentication
+
+🤝 Contributing
+
+Contributions are welcome via issues and pull requests.
